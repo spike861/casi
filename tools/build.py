@@ -16,7 +16,7 @@ h1{font:400 clamp(26px,6.5vw,36px)/1.1 'Special Elite',ui-monospace,monospace;ma
 dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;margin:0 0 18px;font-size:15px}
 dt{color:var(--mut)}dd{margin:0}
 .media{background:#111;border-radius:8px;overflow:hidden}
-video,iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+video,iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:0;background:#000}
 audio{display:block;width:100%;padding:14px;background:#2a251b}
 .wave{display:flex;align-items:center;gap:3px;height:54px;padding:0 14px;background:#2a251b}
 .wave i{flex:1;background:#d9c79e;border-radius:2px;opacity:.55}
@@ -59,7 +59,8 @@ DRIVE_TG = 'https://drive.google.com/file/d/1tk3LhIpaAQbSU8ZVPKlj2XhCRPe8t6yT/pr
 
 page('tg', 'Reperto video · fonte aperta', 'Servizio TG «Lazio Sera»',
      [('Data', '16.11.2025, ed. 19:30'), ('Durata', '1 min 02 s'), ('Fonte', 'Emittente regionale, copia acquisita')],
-     f'<iframe src="{DRIVE_TG}" allow="autoplay; fullscreen" allowfullscreen></iframe>',
+     video('tg_lazio_sera.mp4') if os.path.exists(os.path.join(ROOT, 'c001', 'media', 'tg_lazio_sera.mp4'))
+     else f'<iframe src="{DRIVE_TG}" allow="autoplay; fullscreen" allowfullscreen></iframe>',
      'Servizio andato in onda la sera del ritrovamento. Copia acquisita agli atti.')
 page('segreteria', 'Reperto audio · rep. 2', 'Segreteria telefonica di Ottavio Ferri',
      [('Messaggi', '3, dal 13 al 15.11.2025'), ('Durata', '1 min 06 s'), ('Fonte', 'Estrazione forense del telefono, 25.11.2025')],
