@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chiudi il caso — Ultimo Servizio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: grave, quiet, a case being closed at a desk late at night
+   IDEA: a manila case folder with a typed closing form inside
+   PICTURE: the folder itself, its tab, stamps and the form you fill in
+   COLOUR and TYPE: charcoal desk, manila card, red stamp ink; Special Elite + Inter
+   LAYOUT: one 680px folder column; steps open one after another */
+:root{color-scheme:light dark;--desk:light-dark(#2b2925,#141311);--card:light-dark(#efe2c4,#2a251b);--ink:light-dark(#231d14,#efe6d3);--mut:light-dark(#6b5d45,#b6a888);--red:light-dark(#a3171c,#e2554f);--line:light-dark(#cdbb93,#4a4131)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.folder{max-width:680px;margin:clamp(16px,5vw,48px) auto;position:relative;padding:0 12px}
+.tab{display:inline-block;background:var(--card);padding:8px 18px 6px;border-radius:10px 10px 0 0;font:15px 'Special Elite',monospace;letter-spacing:.5px}
+.card{background:var(--card);border-radius:0 12px 12px 12px;padding:clamp(20px,5vw,40px);box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative}
+h1{font:400 clamp(30px,7vw,44px)/1.05 'Special Elite',monospace;margin:0 0 8px;text-wrap:balance}
+h2{font:400 22px/1.2 'Special Elite',monospace;margin:28px 0 10px}
+.sub{color:var(--mut);margin:0 0 20px}
+.stamp{position:absolute;top:22px;right:18px;border:3px double var(--red);color:var(--red);font:15px 'Special Elite',monospace;padding:4px 10px;transform:rotate(7deg);opacity:.85}
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:18px 'Special Elite',monospace;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:light-dark(#fffaf0,#1c1913);color:var(--ink)}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--card);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.err{color:var(--red);min-height:1.5em;margin-top:8px}
+.hidden{display:none}
+.q{border-top:1px dashed var(--line);padding:14px 0}
+.q h3{margin:0 0 8px;font-size:17px}
+.hint{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.hint button{min-height:36px;padding:6px 12px;font-size:14px;flex:none}
+.hint p{margin:4px 0;font-style:italic}
+.count{font:14px 'Special Elite',monospace;color:var(--mut)}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:700;margin-bottom:8px}
+.opt{display:block;margin:6px 0}.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.opt input:checked+span{border-color:var(--ink);background:light-dark(#fff6e0,#352e21);font-weight:600}
+.score{font:400 clamp(40px,10vw,64px)/1 'Special Elite',monospace;margin:10px 0}
+.res li{margin:4px 0}.ok{color:light-dark(#1e6b34,#6fd08c)}.no{color:var(--red)}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:4.2em 1fr;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line)}
+.tl b{font:15px 'Special Elite',monospace;white-space:nowrap}
+.letter{font-family:Georgia,serif;font-size:17px;background:light-dark(#fffaf0,#1c1913);padding:18px 20px;border-radius:6px;margin-top:16px}
+.foot{color:#9c9282;font-size:13px;text-align:center;margin:18px 0 30px}
+@media(prefers-reduced-motion:no-preference){.reveal{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style></head><body>
+<div class="folder">
+<div class="tab">Proc. pen. n. 4471/25</div>
+<div class="card">
+<div class="stamp">Riservato</div>
+
+<section id="gate">
+<h1>Chiudi il caso</h1>
+<p class="sub">Caso 001 — «Ultimo Servizio». Questa pagina custodisce gli aiuti e la soluzione. Per aprirla serve il numero del procedimento, scritto su ogni verbale del fascicolo.</p>
+<form id="gf"><label for="code">Numero del procedimento</label>
+<input type="text" id="code" autocomplete="off" inputmode="text" placeholder="es. 0000/00">
+<div class="row"><button type="submit">Apri il fascicolo</button></div>
+<div class="err" id="gerr" aria-live="polite"></div></form>
+</section>
+
+<section id="main" class="hidden">
+<h1>Ultimo Servizio</h1>
+<p class="sub">Prima di rispondere puoi chiedere un aiuto. Ogni aiuto costa 1 punto. <span class="count" id="hc">Aiuti usati: 0</span></p>
+<div id="hints"></div>
+
+<h2>Il modulo di chiusura</h2>
+<form id="ff">
+<fieldset><legend>1. Chi ha ucciso Ottavio Ferri?</legend><div id="f-chi"></div></fieldset>
+<fieldset><legend>2. Come lo ha fatto?</legend><div id="f-come"></div></fieldset>
+<fieldset><legend>3. Perché?</legend><div id="f-perche"></div></fieldset>
+<fieldset><legend>Bonus. Chi ha inserito l'allarme alle 00:58, e come?</legend><div id="f-bonus"></div></fieldset>
+<div class="err" id="ferr" aria-live="polite"></div>
+<div class="row"><button type="submit">Consegna a Paolo Ferri</button></div>
+</form>
+</section>
+
+<section id="out" class="hidden reveal" aria-live="polite"></section>
+
+<section id="sol" class="hidden reveal">
+<h2>La ricostruzione</h2>
+<p>Ottavio Ferri è stato ucciso da <b>Bruno Ricci</b>, maître della trattoria da 31 anni. Da ottobre 2023 Bruno sottraeva i contanti dei tavoli nelle serate in cui chiudeva lui la cassa: circa 38.400 euro. Il commercialista lo aveva scoperto, e Ottavio aveva deciso di affrontarlo lunedì 17 novembre e, se non avesse restituito tutto, di denunciarlo.</p>
+<ul class="tl">
+<li><b>23:40</b><span>Bruno manda a casa Samir: «vai pure, chiudo io con lo chef». Ha già cappotto e coppola, ma resta dentro (D24, Q3).</span></li>
+<li><b>23:51</b><span>Batte in cassa due amari sul tavolo staff, con il suo operatore. In uno scioglie lo zolpidem preso dal suo armadietto (D18, D11, D39).</span></li>
+<li><b>23:57</b><span>Ottavio, già intontito, entra in cella. Bruno lo afferra per il braccio e lo spinge: la nuca batte sullo spigolo del ripiano (D10, D12).</span></li>
+<li><b>00:01</b><span>Bruno porta il termostato a −8 °C e chiude la porta. Ottavio è privo di sensi e non può usare il pomello antipanico (D12, D13).</span></li>
+<li><b>00:52</b><span>Dal telefono di Ottavio scrive a Marta con maiuscole e apostrofi: Ottavio non scriveva mai così (D16, D17).</span></li>
+<li><b>00:54</b><span>Riapre la cella per rimettergli il telefono in tasca. È la seconda apertura del registratore (D12).</span></li>
+<li><b>00:58</b><span>Inserisce l'allarme con il codice 01 dello chef, scritto nella procedura di chiusura che lui stesso aveva redatto (D14, D15).</span></li>
+<li><b>00:59</b><span>La telecamera lo riprende di spalle, con coppola e ombrello grigio del locale (D28, D29).</span></li>
+<li><b>01:12</b><span>Valida l'abbonamento alla fermata Marmorata, non alle 23:50 come ha dichiarato (D23, D38).</span></li>
+</ul>
+<p><b>Le false piste.</b> Luca paga al Pigneto alle 00:47. Marta risponde dalla rete di casa e la polizza è del 2015, vincolata al mutuo. Santoro imbuca la lettera e se ne va alle 00:42 senza entrare. Irene è a Milano fino alla mattina dopo.</p>
+<div class="letter">Gentile investigatore,<br><br>adesso so la verità, ed è la più difficile da accettare. Bruno era a casa nostra a ogni Natale. Ho portato il suo nome e i suoi documenti alla Squadra Mobile: il Giudice ha respinto l'archiviazione e il fascicolo è stato riaperto.<br><br>Ottavio avrebbe voluto che la trattoria riaprisse. Luca ci sta provando. Grazie, da parte di tutta la famiglia.<br><br><i>Paolo Ferri</i></div>
+<div class="row"><button class="ghost" type="button" id="again">Ricomincia</button></div>
+</section>
+</div></div>
+<p class="foot">Caso 001 · Tutti i nomi, i luoghi commerciali e i fatti sono inventati.</p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const H=[
+ {t:'È davvero un incidente?',h:['Guarda la data dell\'esame tossicologico, e quella della richiesta di archiviazione.','Un cuoco porterebbe mai sotto zero una cella piena di merce? Leggi D13.','Zolpidem senza prescrizione e setpoint cambiato a mano: qualcuno ha voluto quella morte.']},
+ {t:'Chi era nel locale dopo mezzanotte?',h:['Quante volte è stata aperta la cella quella notte?','Confronta l\'SMS delle 00:52 con il modo in cui Ottavio scrive di solito (D16, D17).','Qualcuno ha scritto dal telefono di Ottavio e poi è rientrato in cella per rimetterglielo in tasca.']},
+ {t:'Chi mente?',h:['Chi conosceva il codice 01? Cerca chi ha scritto la procedura di chiusura.','Confronta gli orari dichiarati con la cassa (D18) e con i trasporti (D38).','Bruno dice di essere uscito alle 23:40 con Samir. La cassa lo mette lì alle 23:51 e il bus alle 01:12.']},
+ {t:'Perché?',h:['Leggi la posta di Ottavio della settimana prima.','In quali serate mancano i contanti, e chi chiude la cassa in quei turni?','«Parlare con B.»: lunedì Ottavio voleva denunciarlo.']}
+];
+const F={
+ chi:[['marta','Marta Ferri'],['luca','Luca Ferri'],['bruno','Bruno Ricci'],['santoro','Davide Santoro'],['irene','Irene Galli'],['samir','Samir Haddad']],
+ come:[['a','È scivolato da solo in cella per la stanchezza e la porta si è chiusa'],['b','Sedato con lo zolpidem nell\'amaro, spinto contro il ripiano e chiuso in cella portata a −8 °C'],['c','Colpito in sala con la bottiglia e trascinato in cella'],['d','Chiuso dentro mentre controllava la merce, senza violenza']],
+ perche:[['a','Per incassare la polizza sulla vita'],['b','Per i debiti di gioco'],['c','Per vendetta, dopo la fine di una relazione'],['d','Perché Ottavio aveva scoperto il furto dei contanti e stava per denunciarlo'],['e','Perché Ottavio aveva rifiutato la vendita del locale']],
+ bonus:[['a','Ottavio stesso, prima di sentirsi male'],['b','Marta, con il suo codice 02'],['c','Bruno, con il codice 01 dello chef scritto nella procedura di chiusura'],['d','Samir, rientrato di nascosto']]
+};
+const OK={chi:'bruno',come:'b',perche:'d',bonus:'c'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let used=0;
+$('hints').innerHTML=H.map((q,i)=>'<div class="q"><h3>'+esc(q.t)+'</h3>'+q.h.map((h,j)=>'<div class="hint"><button type="button" class="ghost" data-q="'+i+'" data-l="'+j+'"'+(j?' disabled':'')+'>Aiuto '+(j+1)+'</button><p class="hidden" id="h'+i+'-'+j+'">'+esc(h)+'</p></div>').join('')+'</div>').join('');
+$('hints').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;const i=b.dataset.q,j=+b.dataset.l;
+ $('h'+i+'-'+j).classList.remove('hidden');b.disabled=true;b.textContent='Usato';used++;$('hc').textContent='Aiuti usati: '+used;
+ const nx=document.querySelector('button[data-q="'+i+'"][data-l="'+(j+1)+'"]');if(nx)nx.disabled=false;});
+for(const k in F)$('f-'+k).innerHTML=F[k].map(o=>'<label class="opt"><input type="radio" name="'+k+'" value="'+o[0]+'"><span>'+esc(o[1])+'</span></label>').join('');
+const norm=s=>s.replace(/\D/g,'');
+$('gf').addEventListener('submit',e=>{e.preventDefault();const v=norm($('code').value);
+ if(v==='447125'||v==='4471'){$('gate').classList.add('hidden');$('main').classList.remove('hidden');$('main').classList.add('reveal');window.scrollTo(0,0);}
+ else $('gerr').textContent='Numero non valido. Lo trovi in alto su ogni verbale della Questura.';});
+$('ff').addEventListener('submit',e=>{e.preventDefault();const a={};
+ for(const k in F){const c=document.querySelector('input[name="'+k+'"]:checked');if(!c){$('ferr').textContent='Rispondi a tutte e quattro le domande prima di consegnare.';return;}a[k]=c.value;}
+ $('ferr').textContent='';
+ const lab={chi:'Chi',come:'Come',perche:'Perché',bonus:'Bonus'};let pts=0;
+ const rows=Object.keys(F).map(k=>{const g=a[k]===OK[k];if(g)pts+=3;return '<li class="'+(g?'ok':'no')+'">'+lab[k]+': '+(g?'corretto':'non corretto')+'</li>';}).join('');
+ const tot=Math.max(0,pts-used);
+ const rank=tot>=10?'Detective di prima classe':tot>=7?'Investigatore esperto':tot>=4?'Agente in prova':'Il caso resta aperto';
+ const right=a.chi===OK.chi;
+ $('out').innerHTML='<h2>Esito</h2><div class="score">'+tot+'/12</div><p><b>'+rank+'</b> · aiuti usati: '+used+'</p><ul class="res">'+rows+'</ul>'+
+  (right?'<p>Hai trovato il colpevole. Leggi la ricostruzione completa.</p>':'<p>Paolo Ferri legge il tuo nome e scuote la testa. Puoi tornare al fascicolo e riprovare, oppure leggere la soluzione.</p>')+
+  '<div class="row">'+(right?'':'<button type="button" class="ghost" id="retry">Torna al fascicolo</button>')+'<button type="button" id="show">Leggi la soluzione</button></div>';
+ $('main').classList.add('hidden');$('out').classList.remove('hidden');window.scrollTo(0,0);
+ $('show').addEventListener('click',()=>{$('sol').classList.remove('hidden');$('sol').scrollIntoView({behavior:'smooth'});});
+ if($('retry'))$('retry').addEventListener('click',()=>{$('out').classList.add('hidden');$('main').classList.remove('hidden');window.scrollTo(0,0);});
+});
+$('again').addEventListener('click',()=>{location.reload();});
+}
+</script></body></html>
