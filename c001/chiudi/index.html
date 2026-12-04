@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,.opt input:focus-visible+span{outline:3
 .hint p{margin:4px 0;font-style:italic}
 .count{font:14px 'Special Elite',monospace;color:var(--mut)}
 fieldset{border:0;padding:0;margin:0 0 20px}
-legend{font-weight:700;margin-bottom:8px}
+legend{font-weight:700;margin-bottom:8px}.pt{font-weight:400;font-size:13px;color:var(--mut);margin-left:6px}.q4{margin:0 0 8px}
 .opt{display:block;margin:6px 0}.opt input{position:absolute;opacity:0}
 .opt span{display:block;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
 .opt input:checked+span{border-color:var(--ink);background:light-dark(#fff6e0,#352e21);font-weight:600}
@@ -69,10 +69,11 @@ legend{font-weight:700;margin-bottom:8px}
 
 <h2>Il modulo di chiusura</h2>
 <form id="ff">
-<fieldset><legend>1. Chi ha ucciso Ottavio Ferri?</legend><div id="f-chi"></div></fieldset>
-<fieldset><legend>2. Come lo ha fatto?</legend><div id="f-come"></div></fieldset>
-<fieldset><legend>3. Perché?</legend><div id="f-perche"></div></fieldset>
-<fieldset><legend>Bonus. Chi ha inserito l'allarme alle 00:58, e come?</legend><div id="f-bonus"></div></fieldset>
+<fieldset><legend>1. Chi ha ucciso Ottavio Ferri? <span class="pt">3 punti</span></legend><div id="f-chi"></div></fieldset>
+<fieldset><legend>2. Come lo ha fatto? <span class="pt">2 punti</span></legend><div id="f-come"></div></fieldset>
+<fieldset><legend>3. Perché? <span class="pt">2 punti</span></legend><div id="f-perche"></div></fieldset>
+<fieldset><legend>4. La prova decisiva <span class="pt">3 punti</span></legend><p class="q4">Quale documento dimostra che il colpevole mente sull'orario in cui è uscito dal locale? Scrivi il suo codice.</p><input type="text" id="prova" autocomplete="off" placeholder="es. D07" aria-label="Codice del documento" style="max-width:10em"></fieldset>
+<fieldset><legend>Bonus. Chi ha inserito l'allarme alle 00:58, e come? <span class="pt">2 punti</span></legend><div id="f-bonus"></div></fieldset>
 <div class="err" id="ferr" aria-live="polite"></div>
 <div class="row"><button type="submit">Consegna a Paolo Ferri</button></div>
 </form>
@@ -94,6 +95,7 @@ legend{font-weight:700;margin-bottom:8px}
 <li><b>00:59</b><span>La telecamera lo riprende di spalle, con coppola e ombrello grigio del locale (D28, D29).</span></li>
 <li><b>01:12</b><span>Valida l'abbonamento alla fermata Marmorata, non alle 23:50 come ha dichiarato (D23, D38).</span></li>
 </ul>
+<p><b>La prova decisiva.</b> Bruno dice di essere uscito alle 23:40 con Samir. Lo smentiscono la cassa alle 23:51 (D18), Samir (D24), la telecamera delle 00:59 (D28) e l'abbonamento validato alle 01:12 (D38): ognuno di questi documenti valeva i 3 punti.</p>
 <p><b>Le false piste.</b> Luca paga al Pigneto alle 00:47. Marta risponde dalla rete di casa e la polizza è del 2015, vincolata al mutuo. Santoro imbuca la lettera e se ne va alle 00:42 senza entrare. Irene è a Milano fino alla mattina dopo.</p>
 <div class="letter">Gentile investigatore,<br><br>adesso so la verità, ed è la più difficile da accettare. Bruno era a casa nostra a ogni Natale. Ho portato il suo nome e i suoi documenti alla Squadra Mobile: il Giudice ha respinto l'archiviazione e il fascicolo è stato riaperto.<br><br>Ottavio avrebbe voluto che la trattoria riaprisse. Luca ci sta provando. Grazie, da parte di tutta la famiglia.<br><br><i>Paolo Ferri</i></div>
 <div class="row"><button class="ghost" type="button" id="again">Ricomincia da zero</button></div>
@@ -112,11 +114,24 @@ const H=[
 ];
 const F={
  chi:[['marta','Marta Ferri'],['luca','Luca Ferri'],['bruno','Bruno Ricci'],['santoro','Davide Santoro'],['irene','Irene Galli'],['samir','Samir Haddad']],
- come:[['a','È scivolato da solo in cella per la stanchezza e la porta si è chiusa'],['b','Sedato con lo zolpidem nell\'amaro, spinto contro il ripiano e chiuso in cella portata a −8 °C'],['c','Colpito in sala con la bottiglia e trascinato in cella'],['d','Chiuso dentro mentre controllava la merce, senza violenza']],
- perche:[['a','Per incassare la polizza sulla vita'],['b','Per i debiti di gioco'],['c','Per vendetta, dopo la fine di una relazione'],['d','Perché Ottavio aveva scoperto il furto dei contanti e stava per denunciarlo'],['e','Perché Ottavio aveva rifiutato la vendita del locale']],
- bonus:[['a','Ottavio stesso, prima di sentirsi male'],['b','Marta, con il suo codice 02'],['c','Bruno, con il codice 01 dello chef scritto nella procedura di chiusura'],['d','Samir, rientrato di nascosto']]
+ come:[['a','Lo colpisce alla nuca con la bottiglia d\'amaro al bancone, lo trascina nella cella già portata a −8 °C e richiude la porta'],
+  ['b','Gli scioglie un sonnifero nel caffè di fine servizio, aspetta che si addormenti nel soppalco e lo porta di peso nella cella'],
+  ['c','Gli scioglie un sedativo nell\'amaro, lo spinge contro il ripiano della cella, porta il termostato a −8 °C e richiude la porta'],
+  ['d','Lo chiude dentro mentre controlla la merce, blocca il pomello antipanico dall\'esterno e lo lascia al freddo fino al mattino'],
+  ['e','Lo spinge in cella durante una lite: la porta si richiude da sola e il freddo fa il resto, senza sedativi né altro']],
+ perche:[['a','Per incassare la polizza vita da 300.000 euro prima che la separazione cambiasse i beneficiari'],
+  ['b','Per i 14.000 euro di debiti di gioco: Ottavio gli aveva negato l\'ultimo aiuto davanti a tutti'],
+  ['c','Perché Ottavio aveva bloccato all\'ultimo la vendita del locale, e senza di lui la trattativa poteva ripartire'],
+  ['d','Perché Ottavio aveva scoperto i contanti spariti dalla cassa in due anni e lunedì voleva denunciarlo'],
+  ['e','Per vendetta: Ottavio aveva chiuso la relazione e tolto la carta dei vini senza dire niente']],
+ bonus:[['a','Ottavio stesso, prima di sentirsi male: per questo il registro lo dà ancora vivo alle 00:58'],
+  ['b','Marta, tornata in macchina dopo la mezzanotte, con il codice dello chef che conosceva da anni'],
+  ['c','L\'assassino, con il codice 01 dello chef, scritto nella procedura di chiusura che aveva redatto lui'],
+  ['d','Samir, rientrato prima dell\'alba con le sue chiavi, usando il codice condiviso dallo staff']]
 };
-const OK={chi:'bruno',come:'b',perche:'d',bonus:'c'};
+const OK={chi:'bruno',come:'c',perche:'d',bonus:'c'};
+const PT={chi:3,come:2,perche:2,bonus:2};
+const PROVA=['18','24','28','38'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let used=0;
 $('hints').innerHTML=H.map((q,i)=>'<div class="q"><h3>'+esc(q.t)+'</h3>'+q.h.map((h,j)=>'<div class="hint"><button type="button" class="ghost" data-q="'+i+'" data-l="'+j+'"'+(j?' disabled':'')+'>Aiuto '+(j+1)+'</button><p class="hidden" id="h'+i+'-'+j+'">'+esc(h)+'</p></div>').join('')+'</div>').join('');
@@ -135,10 +150,12 @@ $('gf').addEventListener('submit',e=>{e.preventDefault();const v=norm($('code').
  if(v==='447125'||v==='4471'){$('gate').classList.add('hidden');$('main').classList.remove('hidden');$('main').classList.add('reveal');window.scrollTo(0,0);}
  else $('gerr').textContent='Numero non valido. Lo trovi in alto su ogni verbale della Questura.';});
 $('ff').addEventListener('submit',e=>{e.preventDefault();const a={};
- for(const k in F){const c=document.querySelector('input[name="'+k+'"]:checked');if(!c){$('ferr').textContent='Rispondi a tutte e quattro le domande prima di consegnare.';return;}a[k]=c.value;}
+ for(const k in F){const c=document.querySelector('input[name="'+k+'"]:checked');if(!c){$('ferr').textContent='Rispondi a tutte le domande prima di consegnare.';return;}a[k]=c.value;}
+ const pv=$('prova').value.replace(/\D/g,'').replace(/^0+/,'');if(!pv){$('ferr').textContent='Scrivi il codice del documento alla domanda 4.';return;}
  $('ferr').textContent='';
  const lab={chi:'Chi',come:'Come',perche:'Perché',bonus:'Bonus'};let pts=0;
- const rows=Object.keys(F).map(k=>{const g=a[k]===OK[k];if(g)pts+=3;return '<li class="'+(g?'ok':'no')+'">'+lab[k]+': '+(g?'corretto':'non corretto')+'</li>';}).join('');
+ const gp=PROVA.includes(pv);if(gp)pts+=3;
+ const rows=Object.keys(F).map(k=>{const g=a[k]===OK[k];if(g)pts+=PT[k];return '<li class="'+(g?'ok':'no')+'">'+lab[k]+': '+(g?'corretto, +'+PT[k]:'non corretto')+'</li>';}).join('')+'<li class="'+(gp?'ok':'no')+'">Prova decisiva (D'+esc(pv)+'): '+(gp?'corretto, +3':'non corretto')+'</li>';
  const tot=Math.max(0,pts-used);
  const rank=tot>=10?'Detective di prima classe':tot>=7?'Investigatore esperto':tot>=4?'Agente in prova':'Il caso resta aperto';
  const right=a.chi===OK.chi;
