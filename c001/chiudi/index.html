@@ -96,7 +96,7 @@ legend{font-weight:700;margin-bottom:8px}
 </ul>
 <p><b>Le false piste.</b> Luca paga al Pigneto alle 00:47. Marta risponde dalla rete di casa e la polizza è del 2015, vincolata al mutuo. Santoro imbuca la lettera e se ne va alle 00:42 senza entrare. Irene è a Milano fino alla mattina dopo.</p>
 <div class="letter">Gentile investigatore,<br><br>adesso so la verità, ed è la più difficile da accettare. Bruno era a casa nostra a ogni Natale. Ho portato il suo nome e i suoi documenti alla Squadra Mobile: il Giudice ha respinto l'archiviazione e il fascicolo è stato riaperto.<br><br>Ottavio avrebbe voluto che la trattoria riaprisse. Luca ci sta provando. Grazie, da parte di tutta la famiglia.<br><br><i>Paolo Ferri</i></div>
-<div class="row"><button class="ghost" type="button" id="again">Ricomincia</button></div>
+<div class="row"><button class="ghost" type="button" id="again">Ricomincia da zero</button></div>
 </section>
 </div></div>
 <p class="foot">Caso 001 · Tutti i nomi, i luoghi commerciali e i fatti sono inventati.</p>
@@ -120,9 +120,15 @@ const OK={chi:'bruno',come:'b',perche:'d',bonus:'c'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let used=0;
 $('hints').innerHTML=H.map((q,i)=>'<div class="q"><h3>'+esc(q.t)+'</h3>'+q.h.map((h,j)=>'<div class="hint"><button type="button" class="ghost" data-q="'+i+'" data-l="'+j+'"'+(j?' disabled':'')+'>Aiuto '+(j+1)+'</button><p class="hidden" id="h'+i+'-'+j+'">'+esc(h)+'</p></div>').join('')+'</div>').join('');
-$('hints').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;const i=b.dataset.q,j=+b.dataset.l;
- $('h'+i+'-'+j).classList.remove('hidden');b.disabled=true;b.textContent='Usato';used++;$('hc').textContent='Aiuti usati: '+used;
- const nx=document.querySelector('button[data-q="'+i+'"][data-l="'+(j+1)+'"]');if(nx)nx.disabled=false;});
+const KEY='c001-aiuti';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+function reveal(i,j,store){const b=document.querySelector('button[data-q="'+i+'"][data-l="'+j+'"]');if(!b||b.dataset.used)return;
+ $('h'+i+'-'+j).classList.remove('hidden');b.disabled=true;b.dataset.used='1';b.textContent='Usato';used++;$('hc').textContent='Aiuti usati: '+used;
+ const nx=document.querySelector('button[data-q="'+i+'"][data-l="'+(j+1)+'"]');if(nx)nx.disabled=false;
+ if(store){const a=load();a.push(i+'-'+j);save(a);}}
+$('hints').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||b.disabled)return;reveal(b.dataset.q,+b.dataset.l,true);});
+load().forEach(k=>{const [i,j]=k.split('-');reveal(i,+j,false);});
 for(const k in F)$('f-'+k).innerHTML=F[k].map(o=>'<label class="opt"><input type="radio" name="'+k+'" value="'+o[0]+'"><span>'+esc(o[1])+'</span></label>').join('');
 const norm=s=>s.replace(/\D/g,'');
 $('gf').addEventListener('submit',e=>{e.preventDefault();const v=norm($('code').value);
@@ -143,6 +149,6 @@ $('ff').addEventListener('submit',e=>{e.preventDefault();const a={};
  $('show').addEventListener('click',()=>{$('sol').classList.remove('hidden');$('sol').scrollIntoView({behavior:'smooth'});});
  if($('retry'))$('retry').addEventListener('click',()=>{$('out').classList.add('hidden');$('main').classList.remove('hidden');window.scrollTo(0,0);});
 });
-$('again').addEventListener('click',()=>{location.reload();});
+$('again').addEventListener('click',()=>{save([]);location.reload();});
 }
 </script></body></html>
