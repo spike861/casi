@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Interrogatori — Ultimo Servizio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tense, quiet interview room late at night
+   IDEA: the interview room of the case folder: a typed transcript you lead
+   PICTURE: the suspect's face over the running transcript
+   COLOUR and TYPE: charcoal room, manila card, red stamp ink; Special Elite + Inter
+   LAYOUT: one 640px column; pick a suspect, then chat with question chips below */
+:root{color-scheme:dark;--desk:#1b1a17;--card:#efe2c4;--ink:#231d14;--mut:#6b5d45;--red:#a3171c;--line:#cdbb93;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(14px,4vw,36px) 12px 28px}
+.tab{display:inline-block;background:var(--card);padding:7px 16px 5px;border-radius:10px 10px 0 0;font:14px 'Special Elite',ui-monospace,monospace}
+.card{background:var(--card);border-radius:0 12px 12px 12px;padding:clamp(16px,4.5vw,28px);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+h1{font:400 clamp(26px,6.5vw,36px)/1.1 'Special Elite',ui-monospace,monospace;margin:0 0 8px}
+h2{font:400 22px/1.2 'Special Elite',ui-monospace,monospace;margin:0}
+.sub{color:var(--mut);margin:0 0 16px}
+input[type=text]{font:17px 'Special Elite',ui-monospace,monospace;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--card);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.err{color:var(--red);min-height:1.4em;margin-top:6px;font-size:14px}
+.hidden{display:none!important}
+.sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sus button{all:unset;cursor:pointer;text-align:center;border-radius:10px;padding:8px;background:var(--paper);border:1.5px solid var(--line)}
+.sus button:focus-visible{outline:3px solid var(--red)}
+.sus img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;filter:grayscale(.35)}
+.sus b{display:block;margin-top:6px;font-size:15px}.sus span{font-size:12px;color:var(--mut)}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.head img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
+.head .who{flex:1}.head .who span{font-size:13px;color:var(--mut)}
+.log{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:180px;max-height:52vh;overflow-y:auto;scroll-behavior:smooth}
+.m{max-width:88%;padding:8px 11px;border-radius:12px;margin:6px 0;line-height:1.45;font-size:15px}
+.m.q{margin-left:auto;background:#2b2520;color:#f3e8d0;border-bottom-right-radius:3px}
+.m.a{background:#eadcbd;border-bottom-left-radius:3px}
+.m.a i{color:var(--mut)}
+.m.sys{max-width:100%;text-align:center;background:none;color:var(--mut);font:13px 'Special Elite',ui-monospace,monospace}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);opacity:.5;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:1;transform:translateY(-3px)}}
+.qs{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.qs button{text-align:left;font-weight:500;background:var(--paper);color:var(--ink);border:1.5px solid var(--line)}
+.qs button.new{border-color:var(--red)}
+.qs button.new::before{content:'NUOVA · ';color:var(--red);font:12px 'Special Elite',monospace}
+.doc{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.doc label{font-weight:600;display:block;margin-bottom:6px}
+.doc .row{flex-wrap:nowrap}.doc input{max-width:9em}
+.foot{color:#9c9282;font-size:12px;text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}.log{scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap">
+<div class="tab">Proc. pen. n. 4471/25</div>
+<div class="card">
+
+<section id="gate">
+<h1>Sala interrogatori</h1>
+<p class="sub">Fai le tue domande ai sospettati. Mostra loro i documenti del fascicolo: alcune domande si sbloccano solo con la prova giusta. Per entrare serve il numero del procedimento.</p>
+<form id="gf"><input type="text" id="code" autocomplete="off" placeholder="Numero del procedimento" aria-label="Numero del procedimento">
+<div class="row"><button type="submit">Entra</button></div><div class="err" id="gerr" aria-live="polite"></div></form>
+</section>
+
+<section id="pick" class="hidden">
+<h1>Chi vuoi interrogare?</h1>
+<p class="sub">Gli interrogatori non tolgono punti. Le risposte possono essere vere, false o a metà: confrontale sempre con i documenti.</p>
+<div class="sus" id="sus"></div>
+</section>
+
+<section id="room" class="hidden">
+<div class="head"><img id="pimg" alt=""><div class="who"><h2 id="pname"></h2><span id="prole"></span></div><button class="ghost" id="back" type="button">Cambia</button></div>
+<div class="log" id="log" aria-live="polite"></div>
+<div class="qs" id="qs"></div>
+<form class="doc" id="df"><label for="dcode">Mostra un documento del fascicolo</label>
+<div class="row"><input type="text" id="dcode" autocomplete="off" placeholder="es. D07"><button type="submit">Mostra</button></div>
+<div class="err" id="derr" aria-live="polite"></div></form>
+</section>
+
+</div>
+<p class="foot">Caso 001 «Ultimo Servizio» · contenuto di gioco: nomi, enti e fatti sono inventati.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const P={
+ bruno:{name:'Bruno Ricci',role:'Maître della trattoria, 63 anni',img:'img/bruno.jpg',
+  intro:'Bruno si toglie la coppola e la appoggia sul tavolo. «Chieda pure. Per Ottavio questo e altro.»',
+  base:[
+   ['A che ora è uscito sabato sera?','Alle 23:40, insieme a Samir. L\'ho già detto alla polizia. Lo chef ci ha detto: «andate, chiudo io».'],
+   ['Che rapporto aveva con Ottavio?','Trent\'anni fianco a fianco. Lui in cucina, io in sala. Era come un fratello. <i>(abbassa lo sguardo)</i>'],
+   ['Lo chef beveva qualcosa a fine serata?','Ogni tanto un amaro, da solo al bancone. Era il suo modo di chiudere la giornata.'],
+   ['Conosce il codice d\'allarme dello chef?','Una volta sì. Poi credo l\'abbia cambiato. Io uso il mio, il 04.'],
+   ['Sospetta di qualcuno?','Non voglio accusare nessuno. Però Luca sabato era fuori di sé. E quella sommelier... chieda a loro.']],
+  docs:{
+   '18':['La cassa registra due amari alle 23:51, battuti con il suo operatore.','<i>(pausa)</i> Li avrò battuti prima di andare via. Gliel\'ho preparato io, l\'amaro, lo facevo spesso. Ma alle 23:40 ero fuori, glielo giuro.'],
+   '24':['Samir dice che lei lo ha mandato a casa ed è rimasto nel locale.','Samir si confonde, era stanchissimo. Siamo usciti quasi insieme. Cinque minuti di differenza, al massimo.'],
+   '38':['Il suo abbonamento risulta validato alle 01:12 a Marmorata. Non alle 23:50.','... <i>(si toglie gli occhiali e li pulisce a lungo)</i> Ho fatto due passi. Pioveva, mi sono fermato sotto un portone. Non guardavo l\'orologio.'],
+   '15':['La procedura di chiusura con il codice dello chef l\'ha scritta lei.','Nel 2019. Serviva al personale. Quel codice lo conoscevano tutti, non solo io.'],
+   '39':['Nel suo armadietto c\'era una scatola di zolpidem con sei compresse mancanti.','Ho la ricetta. Dormo male da anni, finisco tardi tutte le sere. Che c\'entra il mio sonno con Ottavio?'],
+   '28':['La telecamera delle 00:59 riprende un uomo con coppola e ombrello grigio.','A Testaccio di coppole ne trova cento. E quell\'ombrello lo regalavamo ai clienti a Natale.'],
+   '31':['Il commercialista parla di 38.000 euro spariti nelle sere in cui chiudeva lei la cassa.','Chi chiude la cassa non è l\'unico che tocca i contanti. <i>(lungo silenzio)</i> Da adesso preferisco parlare con un avvocato.']}},
+ marta:{name:'Marta Ferri',role:'Moglie della vittima, 52 anni',img:'img/marta.jpg',
+  intro:'Marta stringe una tazza di tè ormai fredda. «Faccia in fretta, per favore.»',
+  base:[
+   ['Dov\'era sabato notte?','A casa, a Monteverde. Sono andata via dal locale alle 22:45 con un mal di testa feroce.'],
+   ['Che cosa le ha scritto Ottavio quella notte?','Che dormiva su in ufficio. Ho risposto «ok» e mi sono girata dall\'altra parte. Negli ultimi mesi lo faceva spesso.'],
+   ['State separandovi?','Non lo nascondo. Volevo vendere a Santoro e chiudere quella storia. Ma volevo separarmi, non diventare vedova.'],
+   ['Chi conosceva il codice d\'allarme di Ottavio?','Mezzo mondo. Era la data di nascita di sua madre. Bruno di sicuro, chiude lui da trent\'anni.'],
+   ['Che ne pensa di Bruno?','Era l\'ombra di Ottavio. Ultimamente però Ottavio lo guardava in un modo strano. Pensavo fosse stanchezza.']],
+  docs:{
+   '16':['Rilegga il messaggio delle 00:52.','<i>(lo rilegge a lungo)</i> «Buonanotte» con la maiuscola. E «c\'è» con l\'apostrofo. Ottavio non ha mai scritto così in vita sua. Non ci avevo fatto caso, dormivo.'],
+   '33':['Lei è beneficiaria di una polizza da 300.000 euro.','È quella del mutuo, del 2015. Se la legge bene, quasi tutto va alla banca. Me ne ero dimenticata.'],
+   '34':['La lettera del suo avvocato è del 3 novembre.','Sì, l\'ho fatta mandare io. Trent\'anni di matrimonio finiscono anche così, con una raccomandata.'],
+   '31':['Il commercialista aveva scoperto ammanchi nei contanti.','Ottavio non me ne ha parlato. Però mercoledì è rimasto chiuso in ufficio con i conti per ore. Mi ha detto: «lunedì sistemo tutto».']}},
+ luca:{name:'Luca Ferri',role:'Figlio della vittima, sous-chef, 29 anni',img:'img/luca.jpg',
+  intro:'Luca tiene le braccia incrociate e non si siede. «Lo so cosa pensate tutti.»',
+  base:[
+   ['Perché avete litigato sabato sera?','Gli ho chiesto un anticipo. Mi ha urlato davanti a tutti che ero un fallito. Me ne sono andato. È l\'ultima cosa che gli ho detto.'],
+   ['Dov\'era dopo le 23?','Al Pigneto, al Mollo, con tre amici. Fino alle tre. Chiedete a loro.'],
+   ['Ha dei debiti?','Scommesse online. Quattordicimila euro. Lo so, è stupido. Mio padre lo sapeva.'],
+   ['Che ne pensa di Bruno?','Mi ha cresciuto in sala. Però papà negli ultimi mesi diceva che qualcuno «si mangiava il locale». Ho sempre pensato che parlasse di me.'],
+   ['Conosce il codice d\'allarme di suo padre?','Il mio è lo 03. Quello di papà no, non me l\'ha mai voluto dare.']],
+  docs:{
+   '35':['La ricevuta POS delle 00:47 e le sue storie su Instagram.','Esatto. Le storie le ha viste mezza Roma. Ero lì, non a Testaccio.'],
+   '32':['Legga che cosa ha scritto suo padre in agenda per martedì.','<i>(legge)</i> «Luca, parlarci con calma. Non è un fallito, sono io che urlo»... <i>(gli si spezza la voce)</i> Non lo sapevo.'],
+   '36':['I messaggi di Ste sui 14.000 euro.','Lo pagherò. Non c\'entra niente con mio padre. Mi ha pure scritto che gli dispiaceva.'],
+   '17':['Guardi come scrivono le persone nella chat dello staff.','Papà scriveva tutto attaccato, senza accenti, pieno di «xke» e «nn». Bruno invece scrive come un notaio: maiuscole, apostrofi, «Buonanotte» a tutti.']}}
+};
+const KEY='c001-interrogatori';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const save=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let st=load(),cur=null,busy=false;
+const norm=s=>s.replace(/\D/g,'').replace(/^0+/,'');
+$('sus').innerHTML=Object.entries(P).map(([k,p])=>'<button type="button" data-k="'+k+'"><img src="'+p.img+'" alt=""><b>'+p.name+'</b><span>'+p.role.split(',')[0]+'</span></button>').join('');
+function show(id){for(const s of ['gate','pick','room'])$(s).classList.toggle('hidden',s!==id);window.scrollTo(0,0);}
+function msg(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;$('log').appendChild(d);$('log').scrollTop=$('log').scrollHeight;return d;}
+function S(){return st[cur]||(st[cur]={asked:[],docs:[]});}
+function render(){const p=P[cur],s=S();
+ const qs=p.base.map((q,i)=>({id:'b'+i,q:q[0],a:q[1]})).concat(s.docs.map(d=>({id:'d'+d,q:p.docs[d][0],a:p.docs[d][1],doc:d})));
+ const open=qs.filter(x=>!s.asked.includes(x.id));
+ $('qs').innerHTML=open.length?open.map(x=>'<button type="button" data-id="'+x.id+'" class="'+(x.doc?'new':'')+'">'+x.q+'</button>').join(''):'<p class="sub" style="margin:4px 0">Hai fatto tutte le domande disponibili. Mostra un documento per insistere.</p>';
+ $('qs').dataset.list=JSON.stringify(qs.map(x=>[x.id,x.q,x.a]));}
+function replay(){const p=P[cur],s=S();$('log').innerHTML='';msg('sys',p.intro);
+ const all=p.base.map((q,i)=>['b'+i,q]).concat(Object.entries(p.docs).map(([d,q])=>['d'+d,q]));
+ for(const id of s.asked){const f=all.find(x=>x[0]===id);if(f){msg('q',f[1][0]);msg('a',f[1][1]);}}}
+function enter(k){cur=k;const p=P[k];$('pimg').src=p.img;$('pname').textContent=p.name;$('prole').textContent=p.role;$('derr').textContent='';$('dcode').value='';replay();render();show('room');}
+$('gf').addEventListener('submit',e=>{e.preventDefault();const v=norm($('code').value);if(v==='447125'||v==='4471')show('pick');else $('gerr').textContent='Numero non valido. Lo trovi in alto su ogni verbale.';});
+$('sus').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)enter(b.dataset.k);});
+$('back').addEventListener('click',()=>show('pick'));
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b||busy)return;
+ const it=JSON.parse($('qs').dataset.list).find(x=>x[0]===b.dataset.id);if(!it)return;busy=true;
+ msg('q',it[1]);const t=msg('a','<span class="typing"><i></i><i></i><i></i></span>');b.remove();
+ setTimeout(()=>{t.innerHTML=it[2];$('log').scrollTop=$('log').scrollHeight;const s=S();s.asked.push(it[0]);save(st);render();busy=false;},900+Math.min(1400,it[2].length*8));});
+$('df').addEventListener('submit',e=>{e.preventDefault();const d=norm($('dcode').value);const p=P[cur],s=S();$('derr').textContent='';
+ if(!d||+d<1||+d>46){$('derr').textContent='Scrivi il codice di un documento, da D01 a D46.';return;}
+ $('dcode').value='';
+ if(p.docs[d]){if(s.docs.includes(d)||s.asked.includes('d'+d)){$('derr').textContent='Hai già mostrato questo documento.';return;}
+  s.docs.push(d);save(st);msg('sys','Mostri il documento D'+d.padStart(2,'0')+'. '+p.name.split(' ')[0]+' lo guarda in silenzio.');render();}
+ else msg('sys','Mostri il documento D'+d.padStart(2,'0')+'. '+p.name.split(' ')[0]+' alza le spalle: «Non so cosa dirle su questo.»');});
+}
+</script></body></html>
